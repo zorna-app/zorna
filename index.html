@@ -6,23 +6,120 @@
   <title>زرنا | احصل على ما تريد بزر</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
-    .card { background: #1e293b; padding: 40px 28px; border-radius: 24px; max-width: 480px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.4); border: 1px solid #334155; }
-    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 16px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; }
-    h1 { font-size: 2.5rem; margin-bottom: 12px; color: #ffffff; }
-    p { color: #cbd5e1; font-size: 1.1rem; line-height: 1.7; margin-bottom: 28px; }
-    .btn { display: inline-block; width: 100%; background: #38bdf8; color: #0f172a; padding: 14px 24px; border-radius: 14px; font-size: 1.1rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: 0.2s; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; }
+    .card { background: #1e293b; padding: 32px 24px; border-radius: 24px; max-width: 460px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.45); border: 1px solid #334155; }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: 2.2rem; margin-bottom: 8px; color: #ffffff; }
+    h2 { font-size: 1.4rem; margin-bottom: 12px; color: #f8fafc; }
+    p { color: #cbd5e1; font-size: 1rem; line-height: 1.6; margin-bottom: 24px; }
+    .btn { display: block; width: 100%; background: #38bdf8; color: #0f172a; padding: 14px 20px; border-radius: 14px; font-size: 1.05rem; font-weight: 700; border: none; cursor: pointer; transition: 0.2s; margin-bottom: 10px; }
     .btn:hover { background: #7dd3fc; }
-    .footer { margin-top: 24px; font-size: 0.85rem; color: #64748b; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    .btn-secondary:hover { background: #475569; }
+    .service-item { background: #0f172a; border: 1px solid #334155; border-radius: 16px; padding: 16px; margin-bottom: 12px; text-align: right; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; }
+    .service-item:hover { border-color: #38bdf8; }
+    .service-title { font-weight: 700; font-size: 1.05rem; color: #ffffff; margin-bottom: 4px; }
+    .service-meta { font-size: 0.85rem; color: #94a3b8; }
+    .queue-pill { background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+    .ticket-box { background: #0f172a; border: 2px dashed #38bdf8; border-radius: 18px; padding: 24px 16px; margin-bottom: 20px; }
+    .ticket-num { font-size: 3.5rem; font-weight: 800; color: #38bdf8; line-height: 1.1; margin: 8px 0; }
+    .input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; margin-bottom: 16px; text-align: right; }
+    .hidden { display: none; }
+    .footer { margin-top: 20px; font-size: 0.8rem; color: #64748b; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">قريباً • إطلاق تجريبي</span>
+
+  <!-- الشاشة الرئيسية -->
+  <div id="home-screen" class="card">
+    <span class="badge">نموذج تجريبي حي</span>
     <h1>زرنا (Zorna)</h1>
-    <p>احصل على ما تريد بزر.<br>منصة ذكية لإدارة الطوابير وحجز الدور وعروض المحلات المحلية بسهولة.</p>
-    <button class="btn" onclick="alert('أهلاً بك في زرنا! المنصة قيد التطوير حالياً.')">جرّب الفكرة الآن</button>
+    <p>احصل على ما تريد بزر.<br>احجز دورك في المحلات والخدمات المحلية دون انتظار في الطابور.</p>
+    <button class="btn" onclick="showScreen('services-screen')">جرّب حجز دور الآن</button>
     <div class="footer">© 2026 منصة زرنا</div>
   </div>
+
+  <!-- شاشة اختيار المحل -->
+  <div id="services-screen" class="card hidden">
+    <h2>اختر الخدمة القريبة منك</h2>
+    <p style="margin-bottom: 16px;">شاهد عدد المنتظرين حالياً واحجز دورك فوراً</p>
+
+    <div class="service-item" onclick="selectService('صالون الأناقة للحلاقة', 4, 10)">
+      <div>
+        <div class="service-title">✂️ صالون الأناقة للحلاقة</div>
+        <div class="service-meta">الدور الحالي: #12 • مدة الخدمة ~10 د</div>
+      </div>
+      <span class="queue-pill">4 في الانتظار</span>
+    </div>
+
+    <div class="service-item" onclick="selectService('عيادة النور الطبية', 7, 15)">
+      <div>
+        <div class="service-title">🏥 عيادة النور الطبية</div>
+        <div class="service-meta">الدور الحالي: #20 • مدة الخدمة ~15 د</div>
+      </div>
+      <span class="queue-pill">7 في الانتظار</span>
+    </div>
+
+    <div class="service-item" onclick="selectService('مطعم السعادة', 2, 5)">
+      <div>
+        <div class="service-title">🍔 مطعم السعادة</div>
+        <div class="service-meta">الدور الحالي: #35 • مدة الخدمة ~5 د</div>
+      </div>
+      <span class="queue-pill">2 في الانتظار</span>
+    </div>
+
+    <button class="btn btn-secondary" onclick="showScreen('home-screen')" style="margin-top: 10px;">رجوع</button>
+  </div>
+
+  <!-- شاشة تأكيد الحجز -->
+  <div id="book-screen" class="card hidden">
+    <h2 id="selected-name">اسم المحل</h2>
+    <p id="selected-info" style="margin-bottom: 16px;"></p>
+    <input type="text" id="customer-name" class="input" placeholder="اكتب اسمك (اختياري)" />
+    <button class="btn" onclick="confirmBooking()">تأكيد وحجز التذكرة</button>
+    <button class="btn btn-secondary" onclick="showScreen('services-screen')">تغيير المحل</button>
+  </div>
+
+  <!-- شاشة التذكرة الرقمية -->
+  <div id="ticket-screen" class="card hidden">
+    <span class="badge" style="color: #34d399; background: rgba(16, 185, 129, 0.15);">تم الحجز بنجاح ✅</span>
+    <h2 id="ticket-shop">اسم المحل</h2>
+    <div class="ticket-box">
+      <div style="color: #94a3b8; font-size: 0.95rem;">رقم دورك في زرنا</div>
+      <div class="ticket-num" id="ticket-number">#17</div>
+      <div id="ticket-details" style="color: #cbd5e1; font-size: 0.95rem;"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="showScreen('services-screen')">حجز في محل آخر</button>
+    <button class="btn btn-secondary" onclick="showScreen('home-screen')">العودة للرئيسية</button>
+  </div>
+
+  <script>
+    let currentShop = {};
+
+    function showScreen(id) {
+      document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function selectService(name, waiting, minsPerPerson) {
+      currentShop = { name, waiting, minsPerPerson };
+      document.getElementById('selected-name').innerText = name;
+      document.getElementById('selected-info').innerText =
+        `يوجد حالياً ${waiting} أشخاص قبلك. وقت الانتظار التقريبي: ~${waiting * minsPerPerson} دقيقة.`;
+      showScreen('book-screen');
+    }
+
+    function confirmBooking() {
+      const custName = document.getElementById('customer-name').value.trim();
+      const myNum = Math.floor(Math.random() * 20) + 15;
+      const waitMins = currentShop.waiting * currentShop.minsPerPerson;
+      document.getElementById('ticket-shop').innerText = currentShop.name;
+      document.getElementById('ticket-number').innerText = `#${myNum}`;
+      document.getElementById('ticket-details').innerText =
+        (custName ? `باسم: ${custName} • ` : '') +
+        `أمامك ${currentShop.waiting} أشخاص (~${waitMins} دقيقة)`;
+      showScreen('ticket-screen');
+    }
+  </script>
 </body>
 </html>
