@@ -6,119 +6,219 @@
   <title>زرنا | احصل على ما تريد بزر</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; }
-    .card { background: #1e293b; padding: 32px 24px; border-radius: 24px; max-width: 460px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.45); border: 1px solid #334155; }
-    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
-    h1 { font-size: 2.2rem; margin-bottom: 8px; color: #ffffff; }
-    h2 { font-size: 1.4rem; margin-bottom: 12px; color: #f8fafc; }
-    p { color: #cbd5e1; font-size: 1rem; line-height: 1.6; margin-bottom: 24px; }
-    .btn { display: block; width: 100%; background: #38bdf8; color: #0f172a; padding: 14px 20px; border-radius: 14px; font-size: 1.05rem; font-weight: 700; border: none; cursor: pointer; transition: 0.2s; margin-bottom: 10px; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; padding: 16px; }
+    .container { max-width: 560px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 18px; }
+    .header h1 { font-size: 2rem; color: #fff; margin-bottom: 4px; }
+    .header p { color: #94a3b8; font-size: 0.95rem; }
+
+    /* شريط أزرار التنقل بين الصفحات الثلاث */
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 11px 6px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+    .card { background: #1e293b; padding: 22px 18px; border-radius: 20px; border: 1px solid #334155; }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; color: #f8fafc; }
+    p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 12px; }
+
+    .btn { display: block; width: 100%; background: #38bdf8; color: #0f172a; padding: 13px 16px; border-radius: 12px; font-size: 1rem; font-weight: 700; border: none; cursor: pointer; margin-bottom: 8px; }
     .btn:hover { background: #7dd3fc; }
+    .btn-success { background: #10b981; color: #022c22; }
     .btn-secondary { background: #334155; color: #f8fafc; }
-    .btn-secondary:hover { background: #475569; }
-    .service-item { background: #0f172a; border: 1px solid #334155; border-radius: 16px; padding: 16px; margin-bottom: 12px; text-align: right; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; }
+
+    /* قائمة المحلات والوكالات */
+    .service-item { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; }
     .service-item:hover { border-color: #38bdf8; }
-    .service-title { font-weight: 700; font-size: 1.05rem; color: #ffffff; margin-bottom: 4px; }
-    .service-meta { font-size: 0.85rem; color: #94a3b8; }
-    .queue-pill { background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
-    .ticket-box { background: #0f172a; border: 2px dashed #38bdf8; border-radius: 18px; padding: 24px 16px; margin-bottom: 20px; }
-    .ticket-num { font-size: 3.5rem; font-weight: 800; color: #38bdf8; line-height: 1.1; margin: 8px 0; }
-    .input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; margin-bottom: 16px; text-align: right; }
-    .hidden { display: none; }
-    .footer { margin-top: 20px; font-size: 0.8rem; color: #64748b; }
+    .service-item.selected { border-color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
+    .service-title { font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 3px; }
+    .service-meta { font-size: 0.82rem; color: #94a3b8; }
+    .queue-pill { background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 5px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+
+    /* بطاقات العروض والإعلانات */
+    .offer-item { background: #0f172a; border: 1px solid #334155; border-right: 4px solid #f59e0b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .offer-tag { display: inline-block; background: rgba(245, 158, 11, 0.15); color: #fbbf24; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+    .offer-title { font-weight: 700; font-size: 0.98rem; color: #fff; margin-bottom: 4px; }
+    .offer-desc { font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; }
+
+    /* التذكرة الرقمية */
+    .ticket-box { background: #0f172a; border: 2px dashed #38bdf8; border-radius: 16px; padding: 18px 14px; margin-top: 14px; text-align: center; }
+    .ticket-num { font-size: 2.8rem; font-weight: 800; color: #38bdf8; margin: 4px 0; }
+    .input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 0.95rem; margin-bottom: 12px; text-align: right; }
+
+    /* لوحة الإدارة (مخفية عن الجميع) */
+    .admin-panel { background: #1e293b; border: 2px solid #f59e0b; border-radius: 20px; padding: 20px; margin-bottom: 18px; text-align: center; }
+    .hidden { display: none !important; }
+    .footer { text-align: center; margin-top: 24px; font-size: 0.8rem; color: #64748b; user-select: none; cursor: pointer; }
   </style>
 </head>
 <body>
+  <div class="container">
+    <div class="header">
+      <h1>زرنا (Zorna)</h1>
+      <p>احصل على ما تريد بزر • احجز دورك وتابع أحدث العروض</p>
+    </div>
 
-  <!-- الشاشة الرئيسية -->
-  <div id="home-screen" class="card">
-    <span class="badge">نموذج تجريبي حي</span>
-    <h1>زرنا (Zorna)</h1>
-    <p>احصل على ما تريد بزر.<br>احجز دورك في المحلات والخدمات المحلية دون انتظار في الطابور.</p>
-    <button class="btn" onclick="showScreen('services-screen')">جرّب حجز دور الآن</button>
-    <div class="footer">© 2026 منصة زرنا</div>
-  </div>
-
-  <!-- شاشة اختيار المحل -->
-  <div id="services-screen" class="card hidden">
-    <h2>اختر الخدمة القريبة منك</h2>
-    <p style="margin-bottom: 16px;">شاهد عدد المنتظرين حالياً واحجز دورك فوراً</p>
-
-    <div class="service-item" onclick="selectService('صالون الأناقة للحلاقة', 4, 10)">
-      <div>
-        <div class="service-title">✂️ صالون الأناقة للحلاقة</div>
-        <div class="service-meta">الدور الحالي: #12 • مدة الخدمة ~10 د</div>
+    <!-- صفحة الإدارة: مخفية تماماً ولا تظهر إلا للإدارة -->
+    <div id="admin-panel" class="admin-panel hidden">
+      <span class="badge" style="color: #fbbf24; background: rgba(245, 158, 11, 0.15);">لوحة الإدارة (خاصة)</span>
+      <h2>إدارة الطابور الحالي</h2>
+      <p id="admin-status">المحل: صالون الأناقة للحلاقة • الدور الحالي: #12 • المنتظرون: 4</p>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-success" onclick="nextCustomer()">الزبون التالي</button>
+        <button class="btn btn-secondary" onclick="closeAdmin()">إخفاء الإدارة</button>
       </div>
-      <span class="queue-pill">4 في الانتظار</span>
     </div>
 
-    <div class="service-item" onclick="selectService('عيادة النور الطبية', 7, 15)">
-      <div>
-        <div class="service-title">🏥 عيادة النور الطبية</div>
-        <div class="service-meta">الدور الحالي: #20 • مدة الخدمة ~15 د</div>
+    <!-- أزرار التنقل بين الصفحات الثلاث -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-shops" onclick="openTab('shops')">المحلات والوكالات</button>
+      <button class="tab-btn" id="tab-booking" onclick="openTab('booking')">الزبون والحجز</button>
+      <button class="tab-btn" id="tab-offers" onclick="openTab('offers')">العروض والإعلانات</button>
+    </div>
+
+    <!-- 1. صفحة المحلات والوكالات والصالونات والمقاهي -->
+    <div id="page-shops" class="card">
+      <span class="badge">المحلات والوكالات والصالونات والمقاهي</span>
+      <h2>اختر الجهة القريبة منك</h2>
+
+      <div class="service-item selected" onclick="selectService(this, 'صالون الأناقة للحلاقة', 12, 4, 10)">
+        <div>
+          <div class="service-title">✂️ صالون الأناقة للحلاقة</div>
+          <div class="service-meta">الدور الحالي: #12 • ~10 د للزبون</div>
+        </div>
+        <span class="queue-pill">4 انتظار</span>
       </div>
-      <span class="queue-pill">7 في الانتظار</span>
-    </div>
 
-    <div class="service-item" onclick="selectService('مطعم السعادة', 2, 5)">
-      <div>
-        <div class="service-title">🍔 مطعم السعادة</div>
-        <div class="service-meta">الدور الحالي: #35 • مدة الخدمة ~5 د</div>
+      <div class="service-item" onclick="selectService(this, 'وكالة السفر والخدمات', 8, 3, 12)">
+        <div>
+          <div class="service-title">🏢 وكالة السفر والخدمات</div>
+          <div class="service-meta">الدور الحالي: #8 • ~12 د للزبون</div>
+        </div>
+        <span class="queue-pill">3 انتظار</span>
       </div>
-      <span class="queue-pill">2 في الانتظار</span>
+
+      <div class="service-item" onclick="selectService(this, 'مقهى الواحة', 21, 5, 6)">
+        <div>
+          <div class="service-title">☕ مقهى الواحة</div>
+          <div class="service-meta">الدور الحالي: #21 • ~6 د للطلب</div>
+        </div>
+        <span class="queue-pill">5 انتظار</span>
+      </div>
+
+      <div class="service-item" onclick="selectService(this, 'عيادة النور الطبية', 15, 7, 15)">
+        <div>
+          <div class="service-title">🏥 عيادة النور الطبية</div>
+          <div class="service-meta">الدور الحالي: #15 • ~15 د للمريض</div>
+        </div>
+        <span class="queue-pill">7 انتظار</span>
+      </div>
+
+      <button class="btn" onclick="openTab('booking')" style="margin-top: 8px;">المتابعة للحجز</button>
     </div>
 
-    <button class="btn btn-secondary" onclick="showScreen('home-screen')" style="margin-top: 10px;">رجوع</button>
-  </div>
+    <!-- 2. صفحة الزبون والحجز -->
+    <div id="page-booking" class="card hidden">
+      <span class="badge" style="color: #34d399; background: rgba(16, 185, 129, 0.15);">الزبون والحجز</span>
+      <h2 id="selected-name">صالون الأناقة للحلاقة</h2>
+      <p id="selected-info">الدور الحالي: #12 • يوجد 4 أشخاص قبلك.<br>الانتظار التقريبي: ~40 دقيقة.</p>
+      <input type="text" id="customer-name" class="input" placeholder="اكتب اسمك (اختياري)" />
+      <button class="btn" onclick="confirmBooking()">تأكيد وحجز التذكرة</button>
 
-  <!-- شاشة تأكيد الحجز -->
-  <div id="book-screen" class="card hidden">
-    <h2 id="selected-name">اسم المحل</h2>
-    <p id="selected-info" style="margin-bottom: 16px;"></p>
-    <input type="text" id="customer-name" class="input" placeholder="اكتب اسمك (اختياري)" />
-    <button class="btn" onclick="confirmBooking()">تأكيد وحجز التذكرة</button>
-    <button class="btn btn-secondary" onclick="showScreen('services-screen')">تغيير المحل</button>
-  </div>
-
-  <!-- شاشة التذكرة الرقمية -->
-  <div id="ticket-screen" class="card hidden">
-    <span class="badge" style="color: #34d399; background: rgba(16, 185, 129, 0.15);">تم الحجز بنجاح ✅</span>
-    <h2 id="ticket-shop">اسم المحل</h2>
-    <div class="ticket-box">
-      <div style="color: #94a3b8; font-size: 0.95rem;">رقم دورك في زرنا</div>
-      <div class="ticket-num" id="ticket-number">#17</div>
-      <div id="ticket-details" style="color: #cbd5e1; font-size: 0.95rem;"></div>
+      <div class="ticket-box">
+        <div style="color: #94a3b8; font-size: 0.85rem;">تذكرتك الرقمية في زرنا</div>
+        <div class="ticket-num" id="ticket-number">#17</div>
+        <div id="ticket-details" style="color: #cbd5e1; font-size: 0.88rem;">أمامك 4 أشخاص (~40 دقيقة)</div>
+      </div>
     </div>
-    <button class="btn btn-secondary" onclick="showScreen('services-screen')">حجز في محل آخر</button>
-    <button class="btn btn-secondary" onclick="showScreen('home-screen')">العودة للرئيسية</button>
+
+    <!-- 3. صفحة العروض والإعلانات -->
+    <div id="page-offers" class="card hidden">
+      <span class="badge" style="color: #fbbf24; background: rgba(245, 158, 11, 0.15);">العروض والإعلانات</span>
+      <h2>أحدث العروض المحلية اليوم</h2>
+
+      <div class="offer-item">
+        <span class="offer-tag">خصم 20%</span>
+        <div class="offer-title">✂️ صالون الأناقة للحلاقة</div>
+        <div class="offer-desc">خصم خاص لحجوزات الفترة الصباحية عبر تطبيق زرنا طوال هذا الأسبوع.</div>
+      </div>
+
+      <div class="offer-item">
+        <span class="offer-tag">عرض خاص</span>
+        <div class="offer-title">☕ مقهى الواحة</div>
+        <div class="offer-desc">اطلب قهوتك مسبقاً واحصل على كرواسون مجاني عند الاستلام بدون انتظار.</div>
+      </div>
+
+      <div class="offer-item">
+        <span class="offer-tag">إعلان</span>
+        <div class="offer-title">🏢 وكالة السفر والخدمات</div>
+        <div class="offer-desc">تخفيضات على حجوزات التذاكر وخدمات الملفات للمسجلين عبر المنصة.</div>
+      </div>
+    </div>
+
+    <div class="footer" onclick="secretTap()">© 2026 منصة زرنا</div>
   </div>
 
   <script>
-    let currentShop = {};
+    let currentShop = { name: 'صالون الأناقة للحلاقة', currentNum: 12, waiting: 4, minsPerPerson: 10 };
+    let tapCount = 0;
 
-    function showScreen(id) {
-      document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
-      document.getElementById(id).classList.remove('hidden');
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      document.getElementById('admin-panel').classList.remove('hidden');
     }
 
-    function selectService(name, waiting, minsPerPerson) {
-      currentShop = { name, waiting, minsPerPerson };
-      document.getElementById('selected-name').innerText = name;
-      document.getElementById('selected-info').innerText =
-        `يوجد حالياً ${waiting} أشخاص قبلك. وقت الانتظار التقريبي: ~${waiting * minsPerPerson} دقيقة.`;
-      showScreen('book-screen');
+    function openTab(tabName) {
+      ['shops', 'booking', 'offers'].forEach(t => {
+        document.getElementById('page-' + t).classList.toggle('hidden', t !== tabName);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+      });
+    }
+
+    function secretTap() {
+      tapCount++;
+      if (tapCount >= 3) {
+        tapCount = 0;
+        const pin = prompt('أدخل رمز الإدارة:');
+        if (pin === '1234') {
+          document.getElementById('admin-panel').classList.remove('hidden');
+        }
+      }
+    }
+
+    function closeAdmin() {
+      document.getElementById('admin-panel').classList.add('hidden');
+    }
+
+    function updateViews() {
+      const waitMins = currentShop.waiting * currentShop.minsPerPerson;
+      document.getElementById('selected-name').innerText = currentShop.name;
+      document.getElementById('selected-info').innerHTML =
+        `الدور الحالي: #${currentShop.currentNum} • يوجد ${currentShop.waiting} أشخاص قبلك.<br>الانتظار التقريبي: ~${waitMins} دقيقة.`;
+      document.getElementById('admin-status').innerText =
+        `المحل: ${currentShop.name} • الدور الحالي: #${currentShop.currentNum} • المنتظرون: ${currentShop.waiting}`;
+    }
+
+    function selectService(el, name, currentNum, waiting, minsPerPerson) {
+      document.querySelectorAll('.service-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      currentShop = { name, currentNum, waiting, minsPerPerson };
+      updateViews();
     }
 
     function confirmBooking() {
       const custName = document.getElementById('customer-name').value.trim();
-      const myNum = Math.floor(Math.random() * 20) + 15;
+      const myNum = currentShop.currentNum + currentShop.waiting + 1;
       const waitMins = currentShop.waiting * currentShop.minsPerPerson;
-      document.getElementById('ticket-shop').innerText = currentShop.name;
       document.getElementById('ticket-number').innerText = `#${myNum}`;
       document.getElementById('ticket-details').innerText =
         (custName ? `باسم: ${custName} • ` : '') +
         `أمامك ${currentShop.waiting} أشخاص (~${waitMins} دقيقة)`;
-      showScreen('ticket-screen');
+    }
+
+    function nextCustomer() {
+      currentShop.currentNum++;
+      if (currentShop.waiting > 0) currentShop.waiting--;
+      updateViews();
     }
   </script>
 </body>
